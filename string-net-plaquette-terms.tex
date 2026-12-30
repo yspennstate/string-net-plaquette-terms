@@ -1,0 +1,1188 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{array,longtable}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cI}{\mathcal{I}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\one}{\mathbf{1}}
+
+\title{\bfseries Plaquette terms alone: one thermal state\\ for string nets of rank at most three}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer
+Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research
+partnership with Axia (BRAG Research Partnership).}}
+\date{26 December 2026}
+
+\setlength{\emergencystretch}{1em}
+\hypersetup{pdftitle={Plaquette terms alone: one thermal state for string nets of rank at most three},pdfauthor={Yitzchak Shmalo}}
+\pagestyle{plain}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the thermal equilibrium states of the Levin--Wen string-net model on the square lattice when the Hamiltonian
+consists of the plaquette terms alone. For a unitary fusion category with commutative fusion ring we show that the KMS
+states at any inverse temperature $\beta$ correspond one to one to the Gibbs measures of an explicit classical model of
+random plaquettes, in which the weight of a cluster tends to one as the cluster grows. We deduce that
+there is exactly one KMS state at all sufficiently high and low temperatures, and at every temperature if the category
+has rank at most three. This includes the Fibonacci and Ising categories and the representations of the symmetric group
+$S_3$. For groups of order at least six there is a temperature with two extremal states, so some condition on the
+category is needed.
+\end{abstract}
+
+\noindent\emph{Keywords:} string-net models, Levin--Wen model, KMS states, Gibbs measures, Dobrushin criterion,
+fusion categories, commuting projector Hamiltonians.\quad \emph{MSC 2020:} 82B20, 82B10, 46L60, 81R50.
+
+\section{Introduction}\label{sec:intro}
+
+The string-net models of Levin and Wen \cite{LW05} are lattice models of two-dimensional topological order. Their input
+is a unitary fusion category $\cC$, their Hamiltonians are sums of commuting projections and their ground states are
+condensates of string nets. We consider them on the infinite square lattice in the form which serves for the study of
+their operator algebras \cite{BK25}: every edge carries two labels, one for each of its end points, and the plaquette
+projection $B_p$ vanishes unless the two labels agree on the four edges of the plaquette $p$. The Hamiltonian is
+\begin{equation}\label{eq:H}
+H=-\sum_pB_p .
+\end{equation}
+An edge next to two plaquettes which are not satisfied may carry two different labels, and this costs no energy. We ask
+how many thermal equilibrium states the model has at a given positive temperature, that is, how many states satisfy the
+Kubo--Martin--Schwinger (KMS) condition. We prove that there is exactly one at every temperature when $\cC$ has at most
+three simple objects.
+
+\leavevmode\phantomsection\label{n:23}Let $\cI$ be the set of simple objects of $\cC$, let $d_a$ be the dimension of $a\in\cI$, and put
+\begin{equation}\label{eq:q0}
+\Delta=\sum_{a\in\cI}d_a,\qquad D^2=\sum_{a\in\cI}d_a^2,\qquad q_0=\frac{\Delta^2}{D^2}.
+\end{equation}
+\phantomsection\label{n:24}We assume that the fusion ring of $\cC$ is commutative and let $\chi$ run through its $|\cI|$ characters, with
+\begin{equation}\label{eq:char}
+f_\chi=\sum_a|\chi(a)|^2,\qquad r_\chi=\sum_a\chi(a).
+\end{equation}
+
+\phantomsection\label{n:1}Let $\cP$ be the set of plaquettes. For $\eta\subset\cP$ let $E(\eta)$ be the set of edges of the plaquettes in
+$\eta$. The \emph{clusters} of $\eta$ are the connected components of the graph $(\ZZ^2,E(\eta))$; a vertex at which
+there is no edge of $E(\eta)$ is a cluster by itself. \phantomsection\label{n:2}For a finite cluster $c$ with vertex set $V_c$, edge set
+$E_c$ and set $\eta_c$ of plaquettes of $\eta$, let $k_c=4|V_c|-2|E_c|$ be the number of pairs (vertex of $c$, edge at
+it not in $E(\eta)$), which we call \emph{free half-edges}, let $g_c=|E_c|-|V_c|+2-|\eta_c|$, and define the weight
+\begin{equation}\label{eq:w}
+w(c)=\sum_\chi\Bigl(\frac{f_\chi}{D^2}\Bigr)^{g_c-2}\Bigl(\frac{r_\chi}{\Delta}\Bigr)^{k_c}.
+\end{equation}
+Infinite clusters have weight $w=1$. \phantomsection\label{n:3}Put $\lambda=(e^\beta-1)/(D^2q_0^4)$. For $p\in\cP$ and $\eta\subset\cP$ let
+$n_p(\eta)$ be the number of plaquettes of $\eta$ which share an edge with $p$, let $C_p$ be the cluster of
+$\eta\cup\{p\}$ which contains the corners of $p$, and let
+\begin{equation}\label{eq:odds}
+\mathrm{odds}_p(\eta)=\lambda\,q_0^{\,n_p(\eta)}\,\frac{w(C_p)}{\prod_Kw(K)},
+\end{equation}
+where $K$ runs through the clusters of $\eta\setminus\{p\}$ which contain a corner of $p$. There is a specification
+$\gamma_\beta$ on $\{0,1\}^{\cP}$ in which, given the other plaquettes, $p$ belongs to the random set with odds
+$\mathrm{odds}_p$ (\cref{lem:spec}).
+
+\begin{theorem}\label{thm:classical}
+Let $\cC$ be a unitary fusion category with commutative fusion ring and let $\beta>0$. For every $\beta$-KMS state
+$\omega$ of \eqref{eq:H} there is a probability measure $\nu_\omega$ on sets $T\subset\cP$ with
+\begin{equation}\label{eq:nu}
+\nu_\omega(S\subset T)=(1-e^{-\beta})^{|S|}\,\omega\Bigl(\prod_{p\in S}B_p\Bigr)\qquad(S\subset\cP\text{ finite}),
+\end{equation}
+and $\omega\mapsto\nu_\omega$ is an affine homeomorphism from the set of $\beta$-KMS states, with the weak* topology,
+onto the set of Gibbs measures of $\gamma_\beta$. In particular there is exactly one $\beta$-KMS state if and only if
+$\gamma_\beta$ has exactly one Gibbs measure.
+\end{theorem}
+
+For example, if $\cC=\mathrm{Vec}_{\ZZ_2}$, which gives the toric code without its vertex terms, all weights are one and
+$\gamma_\beta$ is the Ising model with nearest neighbour coupling.
+
+\begin{theorem}\label{thm:rank}
+Let $\cC$ be a unitary fusion category with at most three simple objects. Then for every $\beta>0$ the Hamiltonian
+\eqref{eq:H} of the string-net model of $\cC$ has exactly one $\beta$-KMS state.
+\end{theorem}
+
+So for these categories, leaving out the edge terms creates no phase transition, although it does for every group of
+order at least six. For larger rank, with commutative fusion ring, a transition can occur only in a bounded range of
+temperatures.
+
+\begin{corollary}\label{cor:window}
+Let $\cC$ be a unitary fusion category with commutative fusion ring. There are $0<\beta_1\le\beta_2<\infty$ such that the
+Hamiltonian \eqref{eq:H} has exactly one $\beta$-KMS state if $\beta<\beta_1$ or $\beta>\beta_2$.
+\end{corollary}
+
+Uniqueness at high temperature is known for every lattice system with finite range interactions
+\cite[Theorem~6.2.45]{BR97}; the statement about low temperatures uses the classical model. At low temperatures the
+state is unique although the Hamiltonian has many ground states, since an edge between two unsatisfied plaquettes is
+free.
+
+\paragraph{The idea.}
+The plaquette projections commute, so in any state one may measure them all and obtain a random set of satisfied
+plaquettes. We keep each satisfied plaquette with probability $1-e^{-\beta}$; the resulting set $T$ satisfies
+\eqref{eq:nu}. The KMS condition determines the probability that a finite part of $T$ takes a given value, up to an
+unknown state of the outside. That probability is a dimension of a space of string nets, and when the string nets are
+cut along a closed curve the outside enters only through a weight on the labels of the cut. Clusters which go on for a
+long distance have many free half-edges, and the spaces of such clusters have dimensions which factorise over the
+labels of the cut. This removes the dependence on the outside, so that $T$ follows a Gibbs measure and determines the
+state. In the other direction, inserting the projections $B_p$ of finitely many plaquettes far outside into a finite
+volume state gives exactly the finite volume distributions of the classical model, so every Gibbs measure comes from a
+state. The basic estimate is that every finite cluster has
+\begin{equation}\label{eq:key}
+|w(c)-1|\le C_*\,\theta^{k_c},\qquad\theta=\max_{\chi\ne d}\frac{|r_\chi|}{\Delta}<1,\qquad
+C_*=\sum_{\chi\ne d}\frac{D^2}{f_\chi},
+\end{equation}
+where $d$ is the character given by the dimensions. For $\cC=\mathrm{Vec}_G$ with $G$ abelian all weights are equal to
+one and \eqref{eq:odds} is the Ising model. In general \eqref{eq:key} makes the classical model a small perturbation of a
+model with nearest neighbour interactions, and a contraction estimate gives uniqueness. Of the categories which are not of
+the form $\mathrm{Vec}_G$, four can be treated one plaquette at a time, and the Ising category, with $q_0=2.914$, needs blocks of
+four plaquettes. \Cref{fig:samples} shows samples of the classical model.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_samples}
+\caption{The classical model for the Fibonacci category on a torus of $30\times30$ plaquettes at three temperatures; a
+dark square is a plaquette in $T$. The samples were drawn by a heat bath with $300$ sweeps and seed $20261225$, leaving
+out the weights of the clusters which contain plaquettes; these differ from one by less than $10^{-6}$. The densities are
+$0.096$, $0.50$ and $0.89$.}\label{fig:samples}
+\end{figure}
+
+\paragraph{What was known.}
+For the toric code, and for the quantum double models of all abelian groups, there is one KMS
+state at every temperature \cite{AFH07,PP26}. When the two labels of an edge are required to agree, every string-net model has exactly one KMS state at
+every temperature \cite{ShmUni26}; the proof uses the equality of the two labels on every edge, which in the present
+model holds only on the edges of satisfied plaquettes. For the plaquette terms alone, the model of $\mathrm{Vec}_G$, with any $3$-cocycle,
+has exactly one KMS state at every temperature if $|G|\le5$ and two extremal ones at one temperature if $|G|\ge6$, and
+there is again a first-order transition if $\cC$ has a commutative fusion ring and $q_0\ge5300$ \cite{ShmThm26}. For
+groups that work identifies the thermal states with those of the Ising model, and for other categories its
+Peierls argument shows coexistence only, so it gives no uniqueness statement outside groups. It was
+asked there whether the Fibonacci category and the representations of $S_3$ have only one thermal state at every
+temperature \cite[Question~9.1]{ShmThm26}; \cref{thm:rank} answers this. Partition functions of string-net models on closed
+surfaces are explicit; they were computed by Burnell and Simon \cite{BS11} and by Vidal \cite{Vid22} and studied further
+in \cite{RFSV24,SRF25}. In two dimensions
+thermal states of commuting projector Hamiltonians are not topologically ordered in the sense of \cite{Has11}.
+
+\paragraph{Plan.}
+\Cref{sec:model} defines the random set $T$ and finds its law in a finite box. \Cref{sec:cut} cuts a string net along a
+closed curve, and \cref{sec:dim} computes the dimensions of the pieces and shows that long clusters have many free
+half-edges. \Cref{sec:classical} proves \cref{thm:classical}. \Cref{sec:criterion} gives the contraction criterion and
+proves \cref{cor:window}, \cref{sec:rank} checks the criterion and proves \cref{thm:rank}, and \cref{sec:open} lists
+open problems.
+
+\section{The model and the random plaquettes}\label{sec:model}
+
+\phantomsection\label{n:4}Let $\cC$ be a unitary fusion category with commutative fusion ring, $\cI$ its set of simple objects and
+$R=\bigoplus_{a\in\cI}a$. Orient the horizontal edges of $\ZZ^2$ to the right and the vertical edges upwards. A
+\emph{half-edge} is a pair made of a vertex and an edge at it. \phantomsection\label{n:5}The space of a vertex $v$ is
+\[
+\mathcal H_v=\bigoplus_{a,b,c,d\in\cI}\cC(a\otimes b,\,c\otimes d),
+\]
+where $a,b,c,d$ label the half-edges to the left, below, above and to the right of $v$ (\cref{fig:model}), with the
+inner product of \cite[Section~4]{BK25}. A basis vector of the space of a set of vertices thus gives a label to each of
+their half-edges. \phantomsection\label{n:6}For an edge $e$ let $A_e$ be the projection onto the states in which the two labels of $e$
+agree, and put $A_p=\prod_{e\subset p}A_e$ for a plaquette $p$. The plaquette projection $B_p$ is zero on the
+complement of $A_p$ and on the range of $A_p$ it is $\sum_a(d_a/D^2)U_p^a$, where $U_p^a$ inserts a loop labelled $a$
+into $p$ and resolves it into the edges of $p$ \cite{LW05}. All the $A_e$ and $B_p$ are commuting projections
+\cite[Lemma~4.5]{BK25}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.1]
+  \draw[thick] (-0.9,0)--(0.9,0) (0,-0.9)--(0,0.9);
+  \fill (0,0) circle (2.2pt);
+  \node[left] at (-0.9,0) {$a$}; \node[below] at (0,-0.9) {$b$}; \node[above] at (0,0.9) {$c$}; \node[right] at (0.9,0) {$d$};
+  \node at (0,-1.7) {a vertex};
+  \begin{scope}[xshift=4cm,yshift=-0.7cm]
+    \draw[thick] (0,0) rectangle (1.4,1.4);
+    \foreach \p in {(0,0),(1.4,0),(0,1.4),(1.4,1.4)}{\fill \p circle (2.2pt);}
+    \draw[thick,->] (1.12,0.7) arc (0:330:0.42);
+    \node at (0.7,0.7) {$a$};
+    \node at (0.7,-1.0) {a plaquette and the loop $U_p^a$};
+  \end{scope}
+  \begin{scope}[xshift=9.4cm]
+    \draw[thick] (-0.9,0)--(-0.12,0) (0.12,0)--(0.9,0);
+    \fill (-0.9,0) circle (2.2pt) (0.9,0) circle (2.2pt);
+    \node[above] at (-0.4,0) {$a$}; \node[above] at (0.4,0) {$a'$};
+    \node at (0,-1.7) {an edge: $A_e$ asks $a=a'$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The degrees of freedom. A vertex carries a morphism, and each edge gets a label from both of its end
+points.}\label{fig:model}
+\end{figure}
+
+\phantomsection\label{n:7}Let $\cA$ be the algebra of quasilocal observables and $\alpha_t$ the dynamics generated by \eqref{eq:H}: for a
+local $y$ one has $\alpha_t(y)=e^{itH_y}ye^{-itH_y}$, where $H_y$ collects the finitely many terms of \eqref{eq:H} which
+do not commute with $y$. A state $\omega$ is a $\beta$-KMS state if $\omega(x\,\alpha_{i\beta}(y))=\omega(yx)$ for all
+local $x,y$ \cite[Section~5.3]{BR97}. Limit points of Gibbs states of finite squares are KMS states
+\cite[Proposition~5.3.25]{BR97}, so there is at least one.
+
+\leavevmode\phantomsection\label{n:8}Put $\rho=1-e^{-\beta}$ and $v=e^\beta-1$, and let $\omega$ be a $\beta$-KMS state. Since the $B_p$ commute,
+there is a probability measure on $\{0,1\}^{\cP}$ under which the events that all $p\in S$ are occupied have the
+probabilities $\omega(\prod_{p\in S}B_p)$. Delete each occupied plaquette independently with probability $e^{-\beta}$ and
+call the remaining set $T$ (\cref{fig:thin}). Its law $\nu=\nu_\omega$ satisfies \eqref{eq:nu}, it is affine in $\omega$, and $T$ is
+contained in an independent random set which contains each plaquette with probability $\rho$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \foreach \k in {0,1,2} {
+    \begin{scope}[shift={(7.6*\k,0)}]
+      \ifnum\k<2
+        \foreach \x/\y in {0/0,1/0,1/1,2/3,3/3,4/1,4/2,5/4,0/4,3/1} {\fill[black!22] (\x,\y) rectangle (\x+1,\y+1);}
+      \else
+        \foreach \x/\y in {0/0,1/0,2/3,4/1,5/4,0/4,3/1} {\fill[blue!35] (\x,\y) rectangle (\x+1,\y+1);}
+      \fi
+      \draw[gray!60] (0,0) grid (6,5);
+      \ifnum\k=1
+        \foreach \x/\y in {1/1,3/3,4/2} {\draw[very thick,red!75!black] (\x+0.2,\y+0.2) -- (\x+0.8,\y+0.8)
+          (\x+0.2,\y+0.8) -- (\x+0.8,\y+0.2);}
+      \fi
+    \end{scope}
+  }
+  \node at (3,-0.8) {the plaquettes with $B_p$};
+  \node at (10.6,-0.8) {the deletions};
+  \node at (18.2,-0.8) {the set $T$};
+\end{tikzpicture}
+\caption{The random set $T$. The plaquettes on which the $B_p$ take the value one are drawn from their joint law
+in $\omega$, and each is then deleted with probability $e^{-\beta}$, independently of the others.}\label{fig:thin}
+\end{figure}
+
+\begin{lemma}\label{lem:box}
+\phantomsection\label{n:9}Let $L$ be a finite set of vertices, $P(L)$ the set of plaquettes with a corner in $L$, $\tr_L$ the normalised trace
+of the vertex algebra of $L$ and $W=-\sum_{p\in P(L)}B_p$. There is a state $\psi$ of the algebra of the other vertices
+such that
+\begin{equation}\label{eq:box}
+\omega(x)=\frac{(\tr_L\otimes\psi)(e^{-\beta W}x)}{(\tr_L\otimes\psi)(e^{-\beta W})}\qquad(x\in\cA).
+\end{equation}
+Consequently, with $B_T=\prod_{p\in T}B_p$, for every $T_0\subset P(L)$,
+\begin{equation}\label{eq:law}
+\nu\bigl(T\cap P(L)=T_0\bigr)=\frac{v^{|T_0|}\,(\tr_L\otimes\psi)(B_{T_0})}{(\tr_L\otimes\psi)(e^{-\beta W})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The operator $W$ commutes with all terms of \eqref{eq:H}, so $\alpha_t(W)=W$. Let
+$\omega'(x)=\omega(e^{\beta W}x)/\omega(e^{\beta W})$. The KMS condition and the invariance of $W$ give
+$\omega(xe^{\beta W})=\omega(e^{\beta W}x)$, hence $\omega'\ge0$, and they show that $\omega'$ is a $\beta$-KMS state for
+the dynamics of $H-W$. This dynamics is the identity on the vertex algebra $\cA_L$ of $L$, because the terms of $H-W$
+act outside $L$ (\cref{fig:window}). So $\cA_L$ lies in the centraliser of $\omega'$: $\omega'(xy)=\omega'(yx)$ for $x\in\cA_L$ and all $y$.
+Then for $y$ in the algebra of the other vertices the functional $x\mapsto\omega'(xy)$ on $\cA_L$ is a trace, so
+$\omega'=\tr_L\otimes\psi$, where $\psi$ is the restriction of $\omega'$. Since
+$\omega(x)=\omega'(e^{-\beta W}x)/\omega'(e^{-\beta W})$, this is \eqref{eq:box}.
+
+By \eqref{eq:nu} and inclusion and exclusion, $\nu(T\cap P(L)=T_0)$ is $\omega$ of
+$\rho^{|T_0|}B_{T_0}\prod_{p\in P(L)\setminus T_0}(\one-\rho B_p)$. Here $\one-\rho B_p=e^{-\beta B_p}$, and
+$e^{-\beta W}=\prod_{p\in P(L)}e^{\beta B_p}$. So the product of $e^{-\beta W}$ with this operator is
+$\rho^{|T_0|}e^{\beta|T_0|}B_{T_0}=v^{|T_0|}B_{T_0}$, and \eqref{eq:law} follows from \eqref{eq:box}.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.75]
+  \fill[blue!16] (1,1) rectangle (5,4);
+  \draw[gray!60] (0,0) grid (6,5);
+  \foreach \x in {2,3,4} \foreach \y in {2,3} {\fill (\x,\y) circle (3pt);}
+  \node[right] at (6.4,3.5) {dots: the vertices of $L$};
+  \node[right,black] at (6.4,2.5) {shaded: $P(L)$, the plaquettes of $W$};
+  \node[right] at (6.4,1.5) {$\psi$ lives on the other vertices};
+\end{tikzpicture}
+\caption{\cref{lem:box}. The terms of $W$ are those of the plaquettes with a corner in $L$; without them the
+dynamics does not move the vertices of $L$, and the state is a Gibbs state of $W$ over the trace on $L$.}\label{fig:window}
+\end{figure}
+
+Note that $e^{-\beta W}=\sum_{T_0\subset P(L)}v^{|T_0|}B_{T_0}$.
+
+\section{Cutting a string net}\label{sec:cut}
+
+\phantomsection\label{n:10}For a set $T$ of plaquettes let $\Sigma_T$ be the surface obtained by thickening the graph made of the vertices
+under consideration and the edges of $E(T)$, and capping the plaquettes of $T$ with discs. Every free half-edge gives
+a marked point on the boundary of $\Sigma_T$. The range of $B_T$ is the space of string nets on $\Sigma_T$, the marked
+points being labelled by $R$, that is, by arbitrary simple objects
+\cite[Theorem~3.9]{Kir11}, \cite[Lemma~4.1, Proposition~4.4 and Section~4.4]{BK25}.
+
+\phantomsection\label{n:11}Let $Q$ be the set of vertices of a square. A plaquette is \emph{inner} if its corners lie in $Q$, \emph{outer}
+if none of them does, and a \emph{ring plaquette} otherwise. Let $\gamma$ be the closed curve through the centres of the
+ring plaquettes and the midpoints of the edges which leave $Q$. It cuts $\Sigma_T$ into an inner part
+$\Sigma_{\mathrm{in}}$ and an outer part $\Sigma_{\mathrm{out}}$ (\cref{fig:cut}). There are two cases.
+\begin{itemize}
+\item Some ring plaquette is not in $T$. Then $\gamma\cap\Sigma_T$ is a union of disjoint arcs, and an arc $\tau$ crosses
+$m\ge2$ of the edges which leave $Q$. A \emph{cut label} $c$ is a choice of a simple object $c_\tau$ for every arc.
+\item All ring plaquettes are in $T$. Then $\gamma\subset\Sigma_T$, and a \emph{cut label} is a simple object $Z$ of the
+Drinfeld centre $\cZ(\cC)$ of $\cC$ (\cref{fig:circle}).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \foreach \p in {(0,3),(1,3),(2,3),(3,3),(4,2),(4,1),(1,0),(2,0)}{\fill[black!18] \p rectangle ++(1,1);}
+  \draw[gray!60] (0,0) grid (5,4);
+  \draw[thick] (1,1) rectangle (4,3);
+  \draw[dashed,thick] (0.5,0.5) rectangle (4.5,3.5);
+  \draw[very thick] (0.5,3.0)--(0.5,3.5)--(4.0,3.5);
+  \draw[very thick] (4.5,3.0)--(4.5,1.0);
+  \draw[very thick] (1.0,0.5)--(3.0,0.5);
+  \node[fill=white,inner sep=1.5pt] at (2.5,2.0) {$Q$};
+  \node[above] at (2.0,4.0) {$\tau_1$};
+  \node[right] at (5.0,2.0) {$\tau_2$};
+  \node[below] at (2.0,0.0) {$\tau_3$};
+\end{tikzpicture}
+\caption{The cut of a square $Q$ (solid lines). The dashed curve $\gamma$ runs through the ring plaquettes; the ring
+plaquettes of $T$ are shaded. The thick parts of $\gamma$ lie in $\Sigma_T$ and are the arcs $\tau_1,\tau_2,\tau_3$; each
+crosses at least two edges of $E(T)$.}\label{fig:cut}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85]
+  \fill[black!18] (0,0) rectangle (5,4);
+  \fill[white] (1,1) rectangle (4,3);
+  \draw[gray!60] (0,0) grid (5,4);
+  \draw[thick] (1,1) rectangle (4,3);
+  \draw[very thick,blue] (0.5,0.5) rectangle (4.5,3.5);
+  \node[fill=white,inner sep=1.5pt] at (2.5,2.0) {$Q$};
+  \node[right] at (5.2,2.0) {$\gamma$, labelled $Z$};
+\end{tikzpicture}
+\caption{The second case of the cut: when every ring plaquette is in $T$ the closed curve $\gamma$ lies in
+$\Sigma_T$, and the cut label is one simple object $Z$ of the Drinfeld centre.}\label{fig:circle}
+\end{figure}
+
+\phantomsection\label{n:12}Let $H_{\mathrm{in}}(c)$ be the space of string nets on $\Sigma_{\mathrm{in}}$ with the boundary condition $c$
+on the cut (one marked point labelled $c_\tau$ on each arc, or the label $Z$ on the cut circle), and define
+$H_{\mathrm{out}}(c)$ in the same way.
+
+\begin{lemma}\label{lem:cut}
+There are spaces $M_c$, $M'_c$ and unit vectors $\Omega_c\in M_c\otimes M'_c$ of full Schmidt rank such that the spaces
+$H_{\mathrm{in}}(c)\otimes M_c$ are mutually orthogonal subspaces of the space of $Q$, the spaces
+$H_{\mathrm{out}}(c)\otimes M'_c$ are mutually orthogonal subspaces of the space of the other vertices, and
+\begin{equation}\label{eq:split}
+\operatorname{ran}B_T=\bigoplus_cH_{\mathrm{in}}(c)\otimes H_{\mathrm{out}}(c)\otimes\Omega_c .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the factorisation of a space of string nets along a cut \cite{Kir11,BalK10}, written on the lattice, where it
+is the Schmidt decomposition of string nets computed in \cite{LW06}. In the case of arcs, let $a_1,\dots,a_m$ be the
+labels of the edges crossed by the arc $\tau$. By the completeness relation in $\cC$ a net with these labels on the
+crossed edges is a sum of nets in which a single strand $c_\tau$ crosses the arc, joined to the edges by a basis $\alpha$
+(with adjoints $\alpha^\dagger$) of $\cC(c_\tau,a_1\otimes\dots\otimes a_m)$ on the inner side and the dual basis on the outer side (\cref{fig:complete}). The space $M_{c}$ is
+the tensor product over the arcs of the spaces $\bigoplus_{a_1,\dots,a_m}\cC(c_\tau,a_1\otimes\dots\otimes a_m)$, and
+$M'_c$ is its dual. In the lattice basis the coefficient of $\alpha\otimes\alpha^\dagger$ in $\Omega_c$ is
+$\sqrt{d_{a_1}\cdots d_{a_m}}$ times a number which depends on $c_\tau$ only \cite{LW06}. For the circle the space $M_Z$ is
+the sum over the labels of the multiplicity spaces of $Z$ in the annular algebra, $M'_Z$ is its dual, and the
+coefficients are again nonzero multiples of $\sqrt{d_{a_1}\cdots d_{a_m}}$. All these coefficients are nonzero.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.15]
+  \draw[dashed,thick,red!75!black] (-0.4,1.3) -- (1.8,1.3);
+  \foreach \x/\a in {0/1,0.7/2,1.4/3} {\draw[thick] (\x,0) node[below] {$a_\a$} -- (\x,2.6) node[above] {$a_\a$};}
+  \node at (3.0,1.3) {$\displaystyle=\ \sum_{c_\tau,\,\alpha}$};
+  \begin{scope}[xshift=5.2cm]
+    \draw[dashed,thick,red!75!black] (-0.4,1.3) -- (1.8,1.3);
+    \foreach \x/\a in {0/1,0.7/2,1.4/3} {\draw[thick] (\x,0) node[below] {$a_\a$} -- (0.7,0.75);
+      \draw[thick] (0.7,1.85) -- (\x,2.6) node[above] {$a_\a$};}
+    \draw[thick] (0.7,0.75) -- (0.7,1.85);
+    \fill (0.7,0.75) circle (2pt) (0.7,1.85) circle (2pt);
+    \node at (0.98,1.07) {$c_\tau$};
+    \node at (0.22,0.82) {$\alpha$};
+    \node at (0.22,1.78) {$\alpha^\dagger$};
+  \end{scope}
+\end{tikzpicture}
+\caption{The completeness relation at an arc $\tau$ (dashed) crossed by three edges: the strands are merged
+into one strand $c_\tau$ which crosses the arc. The part below the arc belongs to the inner side and the part
+above it to the outer side.}\label{fig:complete}
+\end{figure}
+
+\begin{lemma}\label{lem:inner}
+Let $y$ be an operator on the vertices of $Q$ which commutes with $B_T$, and let $c$ be a cut label with
+$H_{\mathrm{out}}(c)\ne0$. Then there is an operator $y_c$ on $H_{\mathrm{in}}(c)$ with $y(x\otimes e)=(y_cx)\otimes e$
+for all $x\in H_{\mathrm{in}}(c)$ and $e\in M_c$.
+\end{lemma}
+
+\begin{proof}
+Write $\Omega_c=\sum_js_je_j\otimes f_j$ with $s_j>0$, where the $e_j$ form a basis of $M_c$ and the $f_j$ are
+orthonormal in $M'_c$. Take $x\in H_{\mathrm{in}}(c)$ and a unit vector $z\in H_{\mathrm{out}}(c)$. The vector
+$\sum_js_j(x\otimes e_j)\otimes(z\otimes f_j)$ lies in the range of $B_T$, so its image
+$\sum_js_j\,y(x\otimes e_j)\otimes(z\otimes f_j)$ does. The vectors $z\otimes f_j$ lie in $H_{\mathrm{out}}(c)\otimes M'_c$,
+so by \eqref{eq:split} the image is $\sum_i x_i\otimes z_i\otimes\Omega_c$ with $x_i\in H_{\mathrm{in}}(c)$ and $z_i$ an
+orthonormal basis of $H_{\mathrm{out}}(c)$ with $z_1=z$. Comparing the components along $z_i\otimes f_j$ gives
+$x_i=0$ for $i\ne1$ and $y(x\otimes e_j)=x_1\otimes e_j$ for every $j$. So $y_cx=x_1$ does not depend on $j$.
+\end{proof}
+
+\phantomsection\label{n:13}For such a $y$ the partial trace over $Q$ follows from \eqref{eq:split}. Let $\sigma_c$ be the partial trace of
+$|\Omega_c\rangle\langle\Omega_c|$ over $M_c$, let $N_Q$ be the dimension of the space of $Q$, let $L\supset Q$ and let
+$\psi$ be a state as in \cref{lem:box}. Put
+$\xi(c)=(\tr_{L\setminus Q}\otimes\psi)(\one_{H_{\mathrm{out}}(c)}\otimes\sigma_c)\ge0$. Then, if $y$ commutes with $B_T$,
+\begin{equation}\label{eq:pt}
+(\tr_L\otimes\psi)(B_Ty)=\frac1{N_Q}\sum_c\Tr_{H_{\mathrm{in}}(c)}(y_c)\,\xi(c),\qquad
+(\tr_L\otimes\psi)(B_T)=\frac1{N_Q}\sum_c\dim H_{\mathrm{in}}(c)\,\xi(c).
+\end{equation}
+The number $\xi(c)$ does not depend on the inner plaquettes of $T$.
+
+\section{Dimensions and large clusters}\label{sec:dim}
+
+We use the dimensions of spaces of string nets on spheres with holes. Let $\Sigma$ be a sphere with $g\ge1$ holes, let
+$X_1,\dots,X_g$ be the objects formed by the labels on the boundaries of the holes (\cref{fig:holes}), and let $I\colon\cC\to\cZ(\cC)$ be
+the adjoint of the forgetful functor $F$. The space of string nets is
+$\cZ(\cC)\bigl(\one,I(X_1)\otimes\dots\otimes I(X_g)\bigr)$ \cite[Theorems~6.4 and~7.3]{Kir11}, \cite{BalK10}. Since
+$I(X)\otimes Y\cong I(X\otimes F(Y))$, $\chi(FI(X))=f_\chi\chi(X)$ \cite[Theorem~8.2]{Kir11} and
+$\dim\cC(\one,Y)=\sum_\chi\chi(Y)/f_\chi$, its dimension is
+\begin{equation}\label{eq:verlinde}
+\sum_\chi f_\chi^{\,g-2}\prod_{j=1}^g\chi(X_j).
+\end{equation}
+If a hole carries an object $Z$ of $\cZ(\cC)$ in place of a boundary condition, the factor $\chi(X_j)$ of this hole is
+replaced by $\chi(FZ)$ and one power of $f_\chi$ is removed; two such holes remove two powers.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  \draw[thick,fill=black!10] (0,0) ellipse (3.6 and 1.6);
+  \foreach \x/\t in {-2.2/1,-0.6/2,1.8/{g-1}} {\draw[thick,fill=white] (\x,0) circle (0.45); \node at (\x,-0.85) {$X_{\t}$};}
+  \node at (0.6,0) {$\cdots$};
+  \node at (3.9,1.0) {$X_g$};
+\end{tikzpicture}
+\caption{A sphere with $g$ holes, drawn in the plane so that one hole is the outer boundary. The space of string
+nets on it depends on the objects $X_j$ carried by the boundaries, through \eqref{eq:verlinde}.}\label{fig:holes}
+\end{figure}
+
+The characters $\chi$ of the fusion ring take the dual $a^*$ of $a$ to $\chi(a^*)=\overline{\chi(a)}$, so $r_\chi$ is real. One has
+$|\chi(a)|\le d_a$, hence $1\le f_\chi\le D^2$, and the character $d$ has $f_d=D^2$ and $r_d=\Delta$. The matrix of
+multiplication by $R$ has positive entries, so $\Delta$ is a simple eigenvalue which exceeds the absolute values of the
+others (Perron--Frobenius). \phantomsection\label{n:15}Therefore
+\begin{equation}\label{eq:theta}
+\theta=\max_{\chi\ne d}\frac{|r_\chi|}{\Delta}<1,\qquad\text{and we put }\quad C_*=\sum_{\chi\ne d}\frac{D^2}{f_\chi}.
+\end{equation}
+
+\phantomsection\label{n:16}The connected components of $\Sigma_{\mathrm{in}}$ are called \emph{pieces}. They correspond to the components
+of the graph made of the vertices of $Q$ and the edges of $E(T)$ with both ends in $Q$. A piece $P$ has
+$g_P=|E_P|-|V_P|+2-|T_P|$ holes, where $V_P$, $E_P$ and $T_P$ are its vertices, edges and inner plaquettes, and
+$k_P$ free half-edges.
+
+\begin{lemma}\label{lem:dim}
+For every cut label $c$ one has $\dim H_{\mathrm{in}}(c)=\prod_P\dim_P(c)$, with
+\begin{equation}\label{eq:dimP}
+\dim_P(c)=\lambda_P\,\kappa_P\,d_P(c)\,\bigl(1+\varepsilon_P(c)\bigr),\qquad \kappa_P=D^{2(g_P-2)}\Delta^{k_P},
+\qquad|\varepsilon_P(c)|\le C_*\theta^{k_P}\quad(k_P\ge1),
+\end{equation}
+where $d_P(c)$ is the product of $d_{c_\tau}$ over the arcs of $P$, or $d_Z$ if $P$ carries the cut circle, and
+$\lambda_P=D^{-2}$ if $P$ carries the cut circle and $1$ otherwise. A piece which carries no part of the cut has
+$\dim_P=\kappa_Pw(P)$ with the weight \eqref{eq:w}, and $w(P)\ge1$.
+\end{lemma}
+
+\begin{proof}
+Apply \eqref{eq:verlinde} to each piece. For a piece with arcs the term $\chi=d$ is $\kappa_Pd_P(c)$, and every other term
+divided by it is bounded in absolute value by $(f_\chi/D^2)^{g_P-2}\theta^{k_P}$, since $|\chi(c_\tau)|\le d_{c_\tau}$.
+For the piece with the cut circle one has $g_P\ge2$ when $k_P\ge1$, the formula is
+$\sum_\chi f_\chi^{g_P-3}\chi(FZ)\,r_\chi^{k_P}$, the term $\chi=d$ is $D^{-2}\kappa_Pd_Z$, and $|\chi(FZ)|\le d_Z$. In
+both cases the exponent of $f_\chi/D^2$ is at least $-1$, which gives the bound on $\varepsilon_P$. A piece without the cut
+has $\dim_P=\sum_\chi f_\chi^{g_P-2}r_\chi^{k_P}=\kappa_Pw(P)$; since $k_P=4|V_P|-2|E_P|$ is even all terms of $w(P)$
+are nonnegative and the term $\chi=d$ is one.
+\end{proof}
+
+\Cref{fig:piece} shows a piece. \phantomsection\label{n:25}An isolated vertex has $g=1$, $k=4$, and its weight is
+\begin{equation}\label{eq:a}
+a=1+\sum_{\chi\ne d}\frac{D^2}{f_\chi}\Bigl(\frac{r_\chi}{\Delta}\Bigr)^4 .
+\end{equation}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0]
+  \fill[black!18] (1,0) rectangle (2,1) (2,0) rectangle (3,1);
+  \draw[thick] (0,0)--(1,0) (1,0) rectangle (2,1) (2,0) rectangle (3,1) (3,1)--(3,2) (3,2)--(2,2) (2,2)--(2,1) (0,0)--(0,1);
+  \foreach \p in {(0,0),(1,0),(2,0),(3,0),(1,1),(2,1),(3,1),(3,2),(2,2),(0,1)}{\fill \p circle (2.2pt);}
+  \draw (0,0)--(-0.35,0) (0,0)--(0,-0.35) (1,0)--(1,-0.35) (2,0)--(2,-0.35) (3,0)--(3.35,0) (3,0)--(3,-0.35);
+  \draw (0,1)--(-0.35,1) (0,1)--(0,1.35) (0,1)--(0.35,1) (1,1)--(1,1.35) (1,1)--(0.65,1);
+  \draw (3,1)--(3.35,1) (3,2)--(3.35,2) (3,2)--(3,2.35) (2,2)--(2,2.35) (2,2)--(1.65,2);
+  \node at (2.5,1.5) {\small hole};
+\end{tikzpicture}
+\caption{A cluster with two plaquettes in $T$ (shaded). The short segments are its free half-edges. Its surface has a
+hole for the face without a shaded plaquette and one for the outside.}\label{fig:piece}
+\end{figure}
+
+\begin{lemma}\label{lem:annulus}
+\phantomsection\label{n:17}Let $Q_r$ be the square of side $2r$ about the origin and $Q_0$ a fixed one. For $\nu$-almost every $T$ there are
+$b>0$ and $r_0$ such that for all $r\ge r_0$ every component $A$ of the graph $(Q_r\setminus Q_0,E(T))$ which
+reaches both boundaries of the annulus has at least $br$ free half-edges.
+\end{lemma}
+
+\begin{proof}
+An edge lies outside $E(T)$ if both of its plaquettes lie outside the independent random set which contains $T$
+(\cref{sec:model}); each has probability $e^{-2\beta}$, and the annulus has at least $b_1r^2$ edges whose pairs of
+plaquettes are disjoint. So, outside an event of probability $e^{-b_2r^2}$, at least $b_3r^2$ edges of the annulus are
+absent from $E(T)$ for this reason, and by Borel--Cantelli this holds for all large $r$. Fix such an $r$. If $A$ misses
+fewer than $b_3r^2/8$ vertices of the annulus, then at least $b_3r^2/2$ of these edges have an end in $A$, and each gives a
+free half-edge of $A$. Otherwise cut the annulus into concentric square cycles (\cref{fig:annulus}). The component $A$
+meets every one of them, and at least $b_3r/64$ of them contain a vertex outside $A$. Such a cycle has two edges from $A$ to a
+vertex outside $A$; these are not in $E(T)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \fill[black!8] (-4,-4) rectangle (4,4);
+  \fill[white] (-1,-1) rectangle (1,1);
+  \draw (-4,-4) rectangle (4,4) (-1,-1) rectangle (1,1);
+  \draw[dashed] (-2,-2) rectangle (2,2) (-3,-3) rectangle (3,3);
+  \draw[very thick] (1,0)--(1.5,0)--(1.5,0.5)--(2.5,0.5)--(2.5,1.5)--(3,1.5)--(3,2.5)--(4,2.5);
+  \draw[very thick] (2.5,0.5)--(3.5,0.5)--(3.5,-1)--(4,-1);
+  \node at (0,0) {\small $Q_0$};
+  \node at (-3.5,3.4) {\small $Q_r$};
+  \node at (2.2,2.5) {\small $A$};
+\end{tikzpicture}
+\caption{The annulus of \cref{lem:annulus}, two of its concentric cycles (dashed) and a component $A$ which reaches both
+boundaries.}\label{fig:annulus}
+\end{figure}
+
+\section{The classical model}\label{sec:classical}
+
+\subsection*{The specification}
+
+\phantomsection\label{n:18}For a finite set $V$ of plaquettes, $\sigma\subset V$ and $\eta\subset\cP\setminus V$ let
+\[
+W_V(\sigma|\eta)=\lambda^{|\sigma|}q_0^{\,\mathrm{adj}(\sigma,\eta)}\prod_cw(c),
+\]
+where $\mathrm{adj}$ counts the pairs of plaquettes of $\sigma\cup\eta$ which share an edge and have at least one member
+in $\sigma$, and $c$ runs through the finite clusters of $\sigma\cup\eta$ which contain a corner of a plaquette of $V$.
+Let $\gamma_V(\cdot|\eta)$ be $W_V(\cdot|\eta)$ divided by its sum over $\sigma$.
+
+\begin{lemma}\label{lem:spec}
+The $\gamma_V$ form a positive, translation invariant and quasilocal specification $\gamma_\beta$, and the odds that
+$p$ belongs to the set, given the other plaquettes, are \eqref{eq:odds}.
+\end{lemma}
+
+\begin{proof}
+If $\sigma,\sigma'$ agree outside a set $U\subset V$, the clusters which contain no corner of $U$ are the same for both.
+So $W_V(\sigma|\eta)/W_V(\sigma'|\eta)$ depends on $\eta$ and the common part only and equals the same ratio for $U$, which
+is consistency. For $U=\{p\}$ the ratio is \eqref{eq:odds}, since $\mathrm{adj}$ changes by $n_p$. Positivity and
+translation invariance are clear. A finite cluster which reaches distance $r$ from $p$ has at least $2r$ free
+half-edges, because every column of vertices which it meets has a highest and a lowest one, and every row a leftmost
+and a rightmost one (\cref{fig:box}). By \eqref{eq:theta} its weight differs from one by at most $C_*\theta^{2r}$, and an
+infinite cluster has weight one. So $\gamma_V(\cdot|\eta)$ depends little on the part of $\eta$ far from $V$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[dashed] (-0.35,-0.35) rectangle (4.35,2.35);
+  \draw[thick] (0,0)--(1,0)--(1,1)--(2,1)--(2,2)--(3,2)--(3,1)--(4,1) (1,0)--(2,0)--(2,1)--(3,1);
+  \foreach \p in {(0,0),(1,0),(1,1),(2,0),(2,1),(2,2),(3,1),(3,2),(4,1)}{\fill \p circle (2.2pt);}
+  \foreach \x/\y in {0/0,1/1,2/2,3/2,4/1}{\draw[->] (\x,\y)--(\x,\y+0.55);}
+  \foreach \x/\y in {0/0,1/0,2/0,3/1,4/1}{\draw[->] (\x,\y)--(\x,\y-0.55);}
+  \foreach \x/\y in {0/0,1/1,2/2}{\draw[->] (\x,\y)--(\x-0.55,\y);}
+  \foreach \x/\y in {2/0,4/1,3/2}{\draw[->] (\x,\y)--(\x+0.55,\y);}
+\end{tikzpicture}
+\caption{A connected set which meets $w$ columns and $h$ rows has at least $2w+2h$ free half-edges: one upwards and one
+downwards in each column, one to the left and one to the right in each row (arrows).}\label{fig:box}
+\end{figure}
+
+For $\cC=\mathrm{Vec}_G$ with $G$ abelian one has $r_\chi=0$ for $\chi\ne d$, and every finite cluster has a free
+half-edge, so all weights of finite clusters are one.
+
+\subsection*{The measure \texorpdfstring{$\nu$}{nu} is a Gibbs measure}
+
+\begin{proposition}\label{prop:gibbs}
+For every $\beta$-KMS state $\omega$ the measure $\nu_\omega$ is a Gibbs measure of $\gamma_\beta$.
+\end{proposition}
+
+\begin{proof}
+It suffices to find the conditional probability of $p\in T$ given the other plaquettes \cite[Theorem~1.33]{Geo11}.
+Let $Q$ be a large square about $p$ and $L\supset Q$. By \eqref{eq:law} the odds of $p\in T$ given
+$T\cap P(L)\setminus\{p\}=T_0$ are
+\[
+v\,\frac{(\tr_L\otimes\psi)(B_{T_0\cup p})}{(\tr_L\otimes\psi)(B_{T_0})}
+=\frac{\sum_c\dim H^{T_0\cup p}_{\mathrm{in}}(c)\,\xi(c)\,v}{\sum_c\dim H^{T_0}_{\mathrm{in}}(c)\,\xi(c)},
+\]
+by \eqref{eq:pt}. Here $p$ is an inner plaquette, so $\xi$ and the set of cut labels are the same in numerator and
+denominator, and by \cref{lem:inner} applied to $y=B_p$ the space $H^{T_0\cup p}_{\mathrm{in}}(c)$ is the range of an
+operator on $H^{T_0}_{\mathrm{in}}(c)$. So the odds are an average over $c$ of the numbers
+$\rho_c=v\dim H^{T_0\cup p}_{\mathrm{in}}(c)/\dim H^{T_0}_{\mathrm{in}}(c)$, and lie between the least and the largest of
+them. In $\rho_c$ the pieces without a corner of $p$ cancel. Adding $p$ (\cref{fig:add}) increases $|E_{\mathrm{in}}|$ by $4-n_p$ and the
+number of plaquettes by one, so the sum of $g_P-2$ grows by $3-n_p$ and the sum of $k_P$ falls by $8-2n_p$; the
+product of the $\kappa_P$ changes by $D^{-2}q_0^{\,n_p-4}$. The factors $\lambda_Pd_P(c)$ are the same before and after.
+By \cref{lem:dim},
+\[
+\rho_c=\lambda\,q_0^{\,n_p}\,\frac{\prod(1+\varepsilon_P)\text{ over the pieces of }T_0\cup p\text{ at }p}
+{\prod(1+\varepsilon_P)\text{ over the pieces of }T_0\text{ at the corners of }p}.
+\]
+A finite cluster at a corner of $p$ lies inside $Q$ once $Q$ is large (\cref{fig:limit}), and then $1+\varepsilon_P$ is its weight
+\eqref{eq:w}. An infinite cluster reaches the boundary of $Q$, and by \cref{lem:annulus} the number of free half-edges
+of its piece tends to infinity, so $\varepsilon_P\to0$ uniformly in $c$. Hence all the $\rho_c$ tend to
+$\mathrm{odds}_p(T)$ as $Q$ grows. Now let $L\to\infty$: the conditional probability given $T\cap P(L)\setminus\{p\}$
+converges to the conditional probability given $T\setminus\{p\}$ (martingale convergence), and the bounds by the $\rho_c$
+remain. Then let $Q$ grow.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \foreach \k/\new in {0/4,1/3,2/2,3/1,4/0} {
+    \begin{scope}[shift={(4.3*\k,0)}]
+      \ifnum\k>0 \fill[black!22] (0,1) rectangle (1,2); \fi
+      \ifnum\k>1 \fill[black!22] (1,2) rectangle (2,3); \fi
+      \ifnum\k>2 \fill[black!22] (2,1) rectangle (3,2); \fi
+      \ifnum\k>3 \fill[black!22] (1,0) rectangle (2,1); \fi
+      \draw[gray!60] (0,0) grid (3,3);
+      \ifnum\k>0 \draw[very thick] (1,1) -- (1,2); \else \draw[very thick,red!75!black] (1,1) -- (1,2); \fi
+      \ifnum\k>1 \draw[very thick] (1,2) -- (2,2); \else \draw[very thick,red!75!black] (1,2) -- (2,2); \fi
+      \ifnum\k>2 \draw[very thick] (2,1) -- (2,2); \else \draw[very thick,red!75!black] (2,1) -- (2,2); \fi
+      \ifnum\k>3 \draw[very thick] (1,1) -- (2,1); \else \draw[very thick,red!75!black] (1,1) -- (2,1); \fi
+      \node at (1.5,1.5) {$p$};
+      \node at (1.5,-0.7) {$n_p=\k$};
+    \end{scope}
+  }
+\end{tikzpicture}
+\caption{Adding the plaquette $p$ to $T$ when $n_p$ of its neighbours are in $T$ (shaded): the $4-n_p$ red edges are
+new in $E(T)$.}\label{fig:add}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.55]
+  \draw[thick] (0,0) rectangle (10,8);
+  \fill[blue!18] (4.5,3.5) rectangle (5.5,4.5);
+  \draw (4.5,3.5) rectangle (5.5,4.5);
+  \node at (5,4) {$p$};
+  \node at (0.6,7.3) {$Q$};
+  \draw[very thick,blue!70!black] (4.5,4.5) -- (3.5,4.5) -- (3.5,5.5) -- (2.5,5.5) -- (2.5,4.5) -- (3.5,4.5);
+  \draw[very thick,red!75!black] (5.5,3.5) -- (6.5,3.5) -- (6.5,2.5) -- (8.5,2.5) -- (8.5,3.5) -- (10.8,3.5)
+    (8.5,2.5) -- (9.5,2.5) -- (9.5,0.5) -- (11,0.5) (7.5,2.5) -- (7.5,-0.8);
+  \foreach \x/\y/\u/\v in {6.5/3.5/0/1,7.5/2.5/1/1,8.5/3.5/0/1,9.5/1.5/1/0,9.5/1.5/-1/0,7.5/0.5/1/0,7.5/1.5/-1/0} {
+    \draw[red!75!black] (\x,\y) -- ++(0.45*\u,0.45*\v);}
+  \node[black] at (3.0,6.2) {finite};
+  \node[black] at (8.0,4.7) {infinite};
+\end{tikzpicture}
+\caption{The clusters at the corners of $p$ as the square $Q$ grows. A finite one ends up inside $Q$ and contributes
+its weight. An infinite one reaches the boundary of $Q$, its number of free half-edges grows, and its factor
+tends to one.}\label{fig:limit}
+\end{figure}
+
+\subsection*{The measure determines the state}
+
+\begin{proposition}\label{prop:inj}
+If two $\beta$-KMS states give the same measure $\nu$, they are equal.
+\end{proposition}
+
+\begin{proof}
+\phantomsection\label{n:19}Let $x\ge0$ be local, $R_0$ the set of plaquettes with a corner in the support of $x$, and
+$y=GxG$ with $G=\exp\bigl(\tfrac\beta2\sum_{p\in R_0}B_p\bigr)$. Then $y\ge0$ commutes with $B_q$ for $q\notin R_0$. In
+\eqref{eq:box} write $e^{-\beta W}=E\,G^2$, where $E$ collects the plaquettes outside $R_0$. Since $G$ belongs to the
+vertex algebra of $L$, on which $\tr_L\otimes\psi$ is a trace, $(\tr_L\otimes\psi)(e^{-\beta W}x)=(\tr_L\otimes\psi)(Ey)$.
+Expanding $E$ and using \eqref{eq:law} gives
+\begin{equation}\label{eq:rec}
+\omega(x)=\mathbb E_\nu\Bigl[\one_{\{T\cap R_0=\emptyset\}}\,h_L(T)\Bigr],\qquad
+h_L(T)=\frac{(\tr_L\otimes\psi)(B_{T}\,y)}{(\tr_L\otimes\psi)(B_{T})},
+\end{equation}
+with $\one_{\{\cdot\}}$ the indicator of an event, $T$ restricted to $P(L)$, and $0\le h_L\le\|y\|$. We show that $h_L(T)$ tends to a limit which depends on $T$, $y$
+and $\beta$ only.
+
+Take a square $Q_0$ which contains the support of $y$ well inside, and $Q$ much larger. By \eqref{eq:pt}, $h_L(T)$ is an
+average over $c$ of $h_Q(c)=\Tr(y_c)/\dim H_{\mathrm{in}}(c)$. Cut the inner surface once more along the boundary of
+$Q_0$, with a label $c'$ (\cref{fig:twocuts}). Then $H_{\mathrm{in}}(c)=\bigoplus_{c'}H_{Q_0}(c')\otimes H_{\mathrm{ann}}(c',c)$, where
+$H_{Q_0}(c')$ is the inner space of $Q_0$ and $H_{\mathrm{ann}}(c',c)$ that of the annulus between the two cuts, and by
+\cref{lem:inner} for $Q_0$ the operator $y$ acts on the first factor. So
+\[
+h_Q(c)=\frac{\sum_{c'}\Tr(y_{c'})\,\dim H_{\mathrm{ann}}(c',c)}{\sum_{c'}\dim H_{Q_0}(c')\,\dim H_{\mathrm{ann}}(c',c)}.
+\]
+The dimension of $H_{\mathrm{ann}}(c',c)$ is the product over the pieces of the annulus. A piece which touches only the
+outer cut, or neither cut, does not involve $c'$ and cancels. A piece which touches the inner cut only is a finite
+cluster of the graph outside $Q_0$, and for large $Q$ these pieces and their dimensions no longer depend on $Q$; let
+$\Xi(c')$ be their product. The pieces which touch both cuts have at least $br$ free half-edges, where $2r$ is the
+side of $Q$ (\cref{lem:annulus}); there are boundedly many of them, and for each
+$\dim_P=\lambda_P\kappa_Pd_P(c')d_P(c)(1+\varepsilon)$ with $\varepsilon\to0$ uniformly, by the argument of \cref{lem:dim}
+with \eqref{eq:verlinde}, the exponent of $f_\chi/D^2$ being again at least $-1$; here $\lambda_P=D^{-4}$ if $P$ carries
+both cut circles. The factors $\lambda_P\kappa_Pd_P(c)$ do not involve $c'$. Therefore $h_Q(c)$ tends, uniformly in $c$, to
+\[
+h(T)=\frac{\sum_{c'}\Tr(y_{c'})\,\Xi(c')\,d_\infty(c')}{\sum_{c'}\dim H_{Q_0}(c')\,\Xi(c')\,d_\infty(c')},
+\]
+where $d_\infty(c')$ is the product of the dimensions of the labels in $c'$ on the pieces which touch both cuts. This does
+not involve $\psi$ or $\omega$. By \eqref{eq:rec} and dominated convergence,
+$\omega(x)=\mathbb E_\nu[\one_{\{T\cap R_0=\emptyset\}}h(T)]$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.65]
+  \fill[black!5] (0,0) rectangle (10,8);
+  \fill[white] (3.5,2.5) rectangle (6.5,5.5);
+  \draw[thick] (0,0) rectangle (10,8);
+  \draw[thick] (3.5,2.5) rectangle (6.5,5.5);
+  \node at (5,4) {$Q_0$};
+  \node at (0.55,7.45) {$Q$};
+  \node at (6.95,5.75) {$c'$};
+  \node at (10.45,7.6) {$c$};
+  \draw[very thick,blue!70!black] (3.5,3.0) -- (2.4,3.0) -- (2.4,4.4) -- (3.5,4.4);
+  \draw[very thick,red!75!black] (5.0,5.5) -- (5.0,6.6) -- (6.2,6.6) -- (6.2,8.0);
+  \draw[very thick,black!55] (7.6,0) -- (7.6,1.6) -- (9.0,1.6) -- (9.0,0);
+  \draw[very thick,black!55] (1.0,1.0) -- (2.6,1.0) -- (2.6,1.8);
+  \node[black] at (1.15,3.7) {in $\Xi(c')$};
+  \node[black] at (7.6,6.9) {both cuts};
+\end{tikzpicture}
+\caption{The two cuts in the proof of \cref{prop:inj}. A piece of the annulus which touches the inner cut only
+(blue) enters $\Xi(c')$; one which touches both cuts (red) has many free half-edges; the others (gray) do not
+involve $c'$ and cancel.}\label{fig:twocuts}
+\end{figure}
+
+\subsection*{Every Gibbs measure comes from a state}
+
+\phantomsection\label{n:22}Let $L$ be a finite set of vertices, $V=P(L)$, and let $\eta$ be a finite set of plaquettes
+outside $V$ (\cref{fig:eta}). With $B_\eta=\prod_{p\in\eta}B_p$ and $W$ as in \cref{lem:box} put
+\begin{equation}\label{eq:finite}
+\omega_{L,\eta}(x)=\frac{\tr(B_\eta e^{-\beta W}x)}{\tr(B_\eta e^{-\beta W})},
+\end{equation}
+where $\tr$ is the normalised trace on the vertex algebra of a finite set $\Lambda$ of vertices which contains $L$, the
+corners of the plaquettes of $V\cup\eta$ and the support of $x$. The value does not depend on $\Lambda$, and
+$\omega_{L,\eta}$ is a state because $B_\eta$ and $e^{-\beta W}$ are commuting positive operators.
+
+\begin{lemma}\label{lem:finite}
+One has $\omega_{L,\eta}(x\,\alpha_{i\beta}(y))=\omega_{L,\eta}(yx)$ for all $x,y$ in the vertex algebra $\cA_L$ of $L$,
+and the law of $T\cap V$ which $\omega_{L,\eta}$ defines through \eqref{eq:nu} is $\gamma_V(\cdot|\eta)$.
+\end{lemma}
+
+\begin{proof}
+The terms of \eqref{eq:H} which do not commute with $y\in\cA_L$ belong to plaquettes of $V$, so
+$\alpha_{i\beta}(y)=e^{-\beta W}ye^{\beta W}$. The operator $B_\eta$ commutes with $W$, and it commutes with $x$ because
+no plaquette of $\eta$ has a corner in $L$. Hence, using the trace property twice,
+\[
+\tr\bigl(B_\eta e^{-\beta W}x\,e^{-\beta W}ye^{\beta W}\bigr)=\tr\bigl(B_\eta\,x\,e^{-\beta W}y\bigr)
+=\tr\bigl(B_\eta e^{-\beta W}yx\bigr).
+\]
+For the law, the inclusion and exclusion of the proof of \cref{lem:box} shows that $T\cap V=T_0$ has a probability
+proportional to $v^{|T_0|}\tr(B_\eta B_{T_0})=v^{|T_0|}\tr(B_{\eta\cup T_0})$. The range of $B_{\eta\cup T_0}$ is the
+space of string nets on the surface of $\eta\cup T_0$ with no cut, so by \eqref{eq:verlinde} its dimension is the product
+of $D^{2(g_c-2)}\Delta^{k_c}w(c)$ over the clusters $c$ of $\eta\cup T_0$ in $\Lambda$. Let $E'$ be the set of edges of
+the plaquettes of $\eta\cup T_0$. Summed over the clusters, $g_c-2$ gives $|E'|-|\Lambda|-|\eta\cup T_0|$ and $k_c$ gives
+$4|\Lambda|-2|E'|$, and $|E'|$ is $4|\eta\cup T_0|$ less the number of pairs of plaquettes of $\eta\cup T_0$ which share
+an edge. So, up to a factor which does not depend on $T_0$, the product of $D^{2(g_c-2)}\Delta^{k_c}$ is
+$D^{-2|T_0|}q_0^{-4|T_0|}q_0^{\,\mathrm{adj}(T_0,\eta)}$. Multiplied by $v^{|T_0|}$ this is
+$\lambda^{|T_0|}q_0^{\,\mathrm{adj}(T_0,\eta)}$. The clusters which contain no corner of a plaquette of $V$ do not depend
+on $T_0$. So the weight of $T_0$ is proportional to $W_V(T_0|\eta)$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \fill[blue!16] (3,3) rectangle (7,6);
+  \foreach \x/\y in {0/7,1/7,1/6,8/1,9/1,8/8,7/8,2/1,9/5,0/2} {\fill[black!35] (\x,\y) rectangle (\x+1,\y+1);}
+  \draw[gray!60] (0,0) grid (10,9);
+  \foreach \x in {4,5,6} \foreach \y in {4,5} {\fill (\x,\y) circle (3pt);}
+  \node[right,black] at (10.5,5.5) {$V=P(L)$};
+  \node[right] at (10.5,3.5) {dark: the plaquettes of $\eta$};
+\end{tikzpicture}
+\caption{The finite volume states of \cref{lem:finite}: the plaquettes of $\eta$ lie outside $V$ and act as a
+boundary condition through the projection $B_\eta$.}\label{fig:eta}
+\end{figure}
+
+\begin{proposition}\label{prop:onto}
+Every Gibbs measure of $\gamma_\beta$ is $\nu_\omega$ for some $\beta$-KMS state $\omega$.
+\end{proposition}
+
+\begin{proof}
+Let $\mu$ be a Gibbs measure, let $L_n$ be squares which exhaust the vertices and let $V_n=P(L_n)$. Since $\gamma_\beta$ is
+quasilocal, there are finite sets $F_n$ of plaquettes with
+\[
+\sup_\eta\sum_{\sigma\subset V_n}\bigl|\gamma_{V_n}(\sigma|\eta)-\gamma_{V_n}(\sigma|\eta\cap F_n)\bigr|\le\frac1n.
+\]
+Let $\omega_n$ be the average of $\omega_{L_n,T\cap F_n\setminus V_n}$ over $T$ with the law $\mu$, a convex
+combination of finitely many states. By \cref{lem:finite} it satisfies the KMS identity on $\cA_{L_n}$, and its law of
+$T\cap V_n$ is the average of $\gamma_{V_n}(\cdot|T\cap F_n\setminus V_n)$. This is within $1/n$ of the average of
+$\gamma_{V_n}(\cdot|T\setminus V_n)$, which by the Gibbs property is the law of $T\cap V_n$ under $\mu$. So a limit point
+$\omega$ of the $\omega_n$ is a $\beta$-KMS state with $\nu_\omega=\mu$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:classical}]
+The measure $\nu_\omega$ was built in \cref{sec:model}, where it is seen to be affine in $\omega$ and to satisfy
+\eqref{eq:nu}; it depends continuously on $\omega$. It is a Gibbs measure of $\gamma_\beta$ by \cref{prop:gibbs}, the map
+$\omega\mapsto\nu_\omega$ is injective by \cref{prop:inj} and onto the Gibbs measures by \cref{prop:onto}. The KMS states
+form a compact set, so the map is a homeomorphism.
+\end{proof}
+
+\section{A criterion for one Gibbs measure}\label{sec:criterion}
+
+The next lemma is the block form of Dobrushin's criterion \cite{Dob68,DS85,Wei05}. We give the short proof because our
+influences have infinite range.
+
+\begin{lemma}\label{lem:block}
+\phantomsection\label{n:20}Let $\gamma$ be a positive, quasilocal, translation invariant specification on $\{0,1\}^{\ZZ^2}$, let $V$ be finite,
+and for $q\notin V$ let $k_q$ be the largest Kantorovich distance, for the Hamming distance on $\{0,1\}^V$, between
+$\gamma_V(\cdot|\eta)$ and $\gamma_V(\cdot|\eta')$ where $\eta,\eta'$ agree off $q$. If
+$\sum_qk_qe^{\alpha|q|}<\infty$ for some $\alpha>0$ and $\sum_qk_q<|V|$, then $\gamma$ has exactly one Gibbs measure.
+\end{lemma}
+
+\begin{proof}
+A Gibbs measure exists by compactness. Let $\mu,\mu'$ be two. For a coupling $\pi$ of $\mu$ and $\mu'$ and $a>0$ put
+$\Phi(\pi)=\sum_pe^{-a|p|}\pi(X_p\ne X'_p)$, where $|p|$ is the largest coordinate of $p$ in absolute value. The
+couplings form a compact set and $\Phi$ is continuous, so there is a minimiser $\pi$. For $x\in\ZZ^2$ draw $(X,X')$ from
+$\pi$ and replace the values on $V+x$ (\cref{fig:translate}) by a sample of an optimal coupling of $\gamma_{V+x}(\cdot|X)$ and
+$\gamma_{V+x}(\cdot|X')$. The result is again a coupling of $\mu$ and $\mu'$, so its $\Phi$ is not smaller. Only sites of
+$V+x$ changed, so with $\delta_p=\pi(X_p\ne X'_p)$ and $\ell=\max_{u\in V}|u|$,
+\[
+e^{-a(|x|+\ell)}\sum_{p\in V+x}\delta_p\le\sum_{p\in V+x}e^{-a|p|}\delta_p\le
+e^{-a(|x|-\ell)}\sum_{q}k_{q-x}\delta_q ,
+\]
+the last step by changing $X$ into $X'$ outside $V+x$ one site at a time. Multiply the inequality between the two ends
+by $e^{a\ell}$, so that it reads
+$\sum_{p\in V+x}\delta_p\,e^{-a|x|}\le e^{2a\ell}e^{-a|x|}\sum_qk_{q-x}\delta_q$, and sum over $x\in\ZZ^2$. On the left
+$\sum_xe^{-a|x|}\sum_{u\in V}\delta_{x+u}\ge e^{-a\ell}|V|\,\Phi(\pi)$, and on the right
+$\sum_xe^{-a|x|}\sum_qk_{q-x}\delta_q\le\bigl(\sum_yk_ye^{a|y|}\bigr)\Phi(\pi)$. Hence
+$|V|\,\Phi(\pi)\le e^{3a\ell}\bigl(\sum_yk_ye^{a|y|}\bigr)\Phi(\pi)$. For small $a$ the factor is smaller than $|V|$, so
+$\Phi(\pi)=0$, that is, $X=X'$ almost surely and $\mu=\mu'$.
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.6]
+  \fill[blue!16] (1.6,1.6) rectangle (3.4,3.4);
+  \foreach \x in {0,...,8} \foreach \y in {0,...,5} {\fill[gray] (\x,\y) circle (2pt);}
+  \fill[red!75!black] (6,4) circle (3.6pt);
+  \draw[->,thick,red!75!black] (5.8,3.9) -- (3.5,2.9);
+  \node[fill=white,inner sep=1pt] at (4.55,3.85) {$k_{q-x}$};
+  \node[above right] at (6,4) {$q$};
+  \node[black] at (2.5,0.5) {$V+x$};
+\end{tikzpicture}
+\caption{The coupling step of \cref{lem:block}: the block $V+x$ is sampled again. A disagreement at a site
+$q$ outside changes the expected number of disagreements in the block by at most $k_{q-x}$.}\label{fig:translate}
+\end{figure}
+
+For a single plaquette, $V=\{0\}$, the number $k_q$ is the largest change of the probability of $0\in T$ when the state
+of $q$ changes.
+
+\begin{proof}[Proof of \cref{cor:window}]
+Let $o$ be the odds \eqref{eq:odds} at the plaquette $0$, and $\bar w=1+C_*\theta^4$. A finite cluster has at least four
+free half-edges, so $1\le w\le\bar w$ for every cluster, and at most four clusters stand in the denominator of
+\eqref{eq:odds}. Hence $\lambda\bar w^{-4}\le o\le\lambda q_0^4\bar w$. The probability of $0\in T$ is $o/(1+o)$, its
+derivative in $\ln o$ is at most $\min(o,1/o)$, and so $k_q\le\min(\lambda q_0^4\bar w,\bar w^4/\lambda)\,t_q$,
+where $t_q$ is the largest change of $\ln o$ when the state of $q$ changes. Let $r$ be the larger of the two
+coordinate distances from $0$ to $q$. If $r\ge2$, the plaquettes share no edge, and only clusters which contain a corner
+of $0$ and a corner of $q$ are affected. Such a cluster meets at least $r$ columns or $r$ rows, so it has at least $2r$
+free half-edges. At most ten factors of \eqref{eq:odds}, before and after the change, are affected, so
+$t_q\le10\,C_*\theta^{2r}$. If $r\le1$ then $t_q\le\ln q_0+10\ln\bar w$. There are $8r$ plaquettes at distance
+$r$, so $\sum_qt_qe^{\alpha|q|}<\infty$ for small $\alpha>0$. Since $\min(\lambda q_0^4\bar w,\bar w^4/\lambda)$ tends
+to zero as $\lambda\to0$ and as $\lambda\to\infty$, the sum $\sum_qk_q$ is smaller than one if $\lambda$ is small or
+large. Then $\gamma_\beta$ has one Gibbs measure by \cref{lem:block}, and \cref{thm:classical} applies. Finally
+$\lambda$ increases from $0$ to $\infty$ with $\beta$.
+\end{proof}
+
+\section{Proof of the theorem on rank three}\label{sec:rank}
+
+A unitary fusion category of rank one is trivial. In rank two the fusion rules are those of $\mathrm{Vec}_{\ZZ_2}$ or
+of the Fibonacci category \cite{Ost03}, and in rank three those of $\mathrm{Vec}_{\ZZ_3}$, of the Ising categories, of
+$\mathrm{Rep}(S_3)$, of the even part of $SU(2)_5$ (written $PSU(2)_5$ in the figures), or of the even part of the $E_6$ subfactor (written $E_6/2$ there), with simple objects
+$\one,x,y$ and $x^2=\one+2x+y$, $xy=x$, $y^2=\one$ \cite{Ost13}. All these fusion rings are commutative, and
+\eqref{eq:odds} depends on the fusion ring only. By \cref{thm:classical} it suffices to show that $\gamma_\beta$ has one
+Gibbs measure for every $\beta$. The values of $q_0$ are shown in \cref{fig:q0}.
+
+\begin{figure}[htbp]
+\centering
+\input{fig_q0}
+\caption{The number $q_0=\Delta^2/D^2$ for the fusion rings of rank two and three. The dashed line $3+2\sqrt2$ is the
+value of $q_0$ above which the model with all weights one has a first-order transition.}\label{fig:q0}
+\end{figure}
+
+\subsection*{The groups of order two and three}
+
+Here all weights are one, so $\gamma_\beta$ gives a set $T$ the weight $\lambda^{|T|}n^{\mathrm{adj}(T)}$ with
+$n=|G|$ and $\lambda=(e^\beta-1)/n^5$. With $\sigma_p=\pm1$ according to whether $p\in T$ or not, this is the Ising model
+with coupling $\frac14\ln n$ and field $\frac12\ln\bigl((e^\beta-1)/n^3\bigr)$. It has one Gibbs measure when the field
+is not zero, by the theorem of Lee and Yang and the work of Lebowitz and Martin-L\"of \cite{LY52,LML72}. At zero field
+and coupling at most $\frac12\ln(1+\sqrt2)$, which is the case for $n\le5$, the spontaneous magnetisation vanishes
+\cite{Yan52}, so again there is only one \cite{LML72}.
+
+\subsection*{Single plaquettes}
+
+Let $\cC$ be Fibonacci, $\mathrm{Rep}(S_3)$, the even part of $SU(2)_5$ or of $E_6$. By \eqref{eq:odds} the logarithm of
+the odds is $\ln\lambda+n_p\ln q_0+\ln w(C_p)-\sum_K\ln w(K)$. Let $t(q)$ be the largest change of this number when the
+state of the plaquette $q$ changes. Two Bernoulli laws whose log odds differ by $t$ have total variation distance at most
+$\tanh(t/4)$, so $k_q\le\tanh(t(q)/4)$. The clusters without plaquettes are the isolated vertices, of weight $a$,
+see \eqref{eq:a}. Their contribution to the change is $\ln a$ for each corner of $p$ which is also a corner of $q$, in
+the right direction only, and to the term $n_p\ln q_0$ the plaquette $q$ contributes $\ln q_0$ if it shares an edge with
+$p$. \phantomsection\label{n:21}Let $g(K)=\ln w(K)$ for clusters with plaquettes and put
+\[
+\eta(k)=\ln\Bigl(1+\sum_{\chi\ne d}\frac{D^2}{f_\chi}\Bigl(\frac{|r_\chi|}{\Delta}\Bigr)^k\Bigr),
+\]
+so that $0\le g(K)\le\eta(k_K)$. The second difference of $\sum_Kg(K)$ in $p$ and $q$ is zero unless $p$ and $q$ lie in
+one cluster of the set with both of them, and then it is
+\[
+g(C_{pq})-g(C_p)-g(C_q)+\sum g(K),
+\]
+where $C_{pq}$ is this cluster, $C_p$ and $C_q$ are the clusters obtained with one of the two, and the last sum is over
+the clusters without $p$ and $q$ which contain corners of both, at most four of them (\cref{fig:pq}). Let $q=p+(x,y)$.
+The clusters $C_{pq}$, $C_p$ and $C_q$ contain $p$ or $q$ and reach a corner of the other, so by the bound of
+\cref{fig:box} they have $k\ge k_1=2\bigl(\max(2,|x|+1)+\max(2,|y|+1)\bigr)$, while a cluster $K$ with plaquettes which
+contains corners of both has $k\ge k_2=2\bigl(\max(2,|x|)+\max(2,|y|)\bigr)$. Hence the second difference is at most
+$\eta(k_1)+4\eta(k_2)$ in absolute value, and
+\begin{multline}\label{eq:row}
+\sum_qk_q\le4\tanh\frac{\ln q_0+2\ln a}4+4\tanh\frac{\ln a}4\\
++\frac14\sum_{(x,y)\ne0}\bigl(\eta(k_1)+4\eta(k_2)\bigr).
+\end{multline}
+The right side does not depend on $\beta$. The program \texttt{check\_constants.py} takes the sum over
+$|x|,|y|\le40$; the remaining terms add up to less than $10^{-20}$. In the table the last column is rounded up and the others are rounded to the nearest.
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+category & $q_0$ & $D^2$ & $a-1$ & right side of \eqref{eq:row}\\
+\midrule
+Fibonacci & $1.894$ & $3.618$ & $1.19\cdot10^{-3}$ & $0.638$\\
+$\mathrm{Rep}(S_3)$ & $2.667$ & $6$ & $7.81\cdot10^{-3}$ & $0.985$\\
+even part of $SU(2)_5$ & $2.742$ & $9.296$ & $1.37\cdot10^{-3}$ & $0.992$\\
+even part of $E_6$ & $2.366$ & $9.464$ & $1.92\cdot10^{-2}$ & $0.907$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All are smaller than one, and the $k_q$ decay exponentially, so \cref{lem:block} applies with $V$ a single plaquette.
+\Cref{fig:rows} shows the influences themselves.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.8]
+  \draw[gray!60] (-0.5,-0.5) grid (5.5,3.5);
+  \fill[black!35] (0,0) rectangle (1,1);
+  \fill[black!15] (3,1) rectangle (4,2);
+  \node at (0.5,0.5) {$p$};
+  \node at (3.5,1.5) {$q$};
+  \draw[dashed,thick] (0,0) rectangle (3,1);
+  \draw[<->] (0,-0.8)--(3,-0.8) node[midway,below] {$|x|+1=4$ columns of vertices};
+\end{tikzpicture}
+\caption{Here $q=p+(3,1)$. A cluster which contains $p$ and reaches a corner of $q$ has the dashed rectangle in its
+bounding box, so it meets at least four columns and two rows of vertices.}\label{fig:pq}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_rows}
+\caption{The sum of the influences on a single plaquette as a function of $\ln\lambda$, with the factors of clusters
+which contain plaquettes left out. The line at height one is the criterion of \cref{lem:block}. The Ising category is
+above it.}\label{fig:rows}
+\end{figure}
+
+\subsection*{The Ising category: blocks of four}
+
+Now $q_0=(2+\sqrt2)^2/4=2.914\dots$, and single plaquettes give $1.047$, which exceeds one. The characters other than
+$d$ are $(1,1,-\sqrt2)$, with $f=D^2=4$, and $(1,-1,0)$, with $r=0$. So a cluster with $k\ge1$ free half-edges has
+$w=1+\theta^k$ with $\theta=3-2\sqrt2=0.1715\dots$, and $a=1+\theta^4$. Let $V$ be a $2\times2$ block, $|V|=4$, and let
+$\gamma^0$ be the specification with the weight
+\[
+\lambda^{|\sigma|}q_0^{\,\mathrm{adj}(\sigma,\eta)}a^{\mathrm{iso}(\sigma,\eta)},
+\]
+where $\mathrm{iso}$ counts the corners of $V$ at which no plaquette of $\sigma\cup\eta$ lies. This weight is
+log-supermodular in $(\sigma,\eta)$: both exponents have nonnegative mixed differences and $a\ge1$. So $\gamma^0_V(\cdot|\eta)$
+increases with $\eta$ \cite{Hol74}, and the Kantorovich distance between two conditions which differ at $q$ is the
+difference of the expected numbers of plaquettes of $V$ in $T$. It vanishes unless $q$ is one of the twelve plaquettes
+which touch $V$. The program \texttt{check\_blocks.py} computes the sum over these twelve of the largest differences,
+taken over all $2^{12}$ conditions, for $\ln\lambda$ from $-10$ to $8$ in steps of $0.005$: it is at most $3.496$
+(\cref{fig:blocks,fig:ring}). Each difference is a difference of two expectations of a number between $0$ and $4$, so its
+derivative in $\ln\lambda$ is at most $4$ in absolute value; between grid points the sum therefore moves by at most
+$0.12$. For $\ln\lambda<-10$ every plaquette of $V$ is in $T$ with probability at most $\lambda q_0^4$, and for
+$\ln\lambda>8$ it is outside $T$ with probability at most $a^4/\lambda$; in both ranges the sum is below $0.2$. So for all
+$\beta$ the sum of the $k_q$ of $\gamma^0$ is below $3.62$.
+
+The weight of $\gamma_V$ is that of $\gamma^0_V$ times the factors $w(c)$ of the clusters with plaquettes which contain a
+corner of $V$. Such a cluster has $k\ge8$, and at most nine of them meet the nine corners, so the factor lies between $1$
+and $(1+\theta^8)^9$. This changes $\gamma^0_V(\cdot|\eta)$ by at most $7\cdot10^{-6}$ in total variation, and hence
+each $k_q$ by at most $6\cdot10^{-5}$ for the twelve plaquettes $q$ which touch $V$. A plaquette $q$ whose corners are
+at distance $r\ge1$ from the corners of $V$ enters only through clusters which contain a corner of $V$ and a corner of
+$q$; there are at most four of them and each has $k\ge2(r+3)$. So the ratio of the weights of the two conditions is
+between $(1+\theta^{2r+6})^{-4}$ and $(1+\theta^{2r+6})^{4}$, and $k_q\le8\,\theta^{2r+6}$. There are $8r+12$ such $q$,
+and $\sum_{r\ge1}(8r+12)\,8\,\theta^{2r+6}<2\cdot10^{-4}$. Altogether $\sum_qk_q<3.63<4$, with exponential decay, and
+\cref{lem:block} applies. This proves \cref{thm:rank}.\qed
+
+\begin{figure}[htbp]
+\centering
+\input{fig_blocks}
+\caption{The sum of the influences divided by the size of the block, for the Ising category, with blocks of one, four
+and six plaquettes, on a coarser grid. Uniqueness needs the curve to stay below one.}\label{fig:blocks}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\input{fig_ring}
+\caption{The influences of the twelve plaquettes which touch the block $V$ (gray) on it, for
+the Ising category at $\ln\lambda=-1.76$, where their sum is $3.495$. The four corners share only a vertex with
+$V$.}\label{fig:ring}
+\end{figure}
+
+\section{Open problems}\label{sec:open}
+Each question below is followed by the step at which the arguments above stop.
+
+\begin{question}
+For a category with commutative fusion ring, is there at most one temperature with more than one KMS state? For
+$\mathrm{Vec}_G$ with $G$ abelian this follows from the Lee--Yang theorem \cite{LY52,LML72}. The usual way from the differentiability of the
+free energy to uniqueness needs a monotone specification, and $\gamma_\beta$ need not be monotone: for the Fibonacci
+category, when the rest of $T$ is a ring of eight plaquettes around a missing middle one, the events that the middle
+plaquette belongs to $T$ and that a plaquette which touches the ring at one corner belongs to $T$ are negatively
+correlated.
+\end{question}
+
+\begin{question}
+Is the KMS state unique for the categories of rank four and five which do not have the fusion rules of an
+abelian group, for example the product of two Fibonacci categories,
+$q_0=3.59$, or $SU(2)_3$ and $SU(2)_4$, with $q_0=3.79$ and $4.64$? The step which fails is the bound
+\eqref{eq:row}: its first term alone exceeds one once $q_0\ge25/9$, and the cost of computing blocks grows exponentially
+with their boundary. By \cref{cor:window} only a bounded range of temperatures is in question.
+\end{question}
+
+\begin{question}
+For which value of $q_0$ does a transition first appear? The model with all weights one has one for $q_0>3+2\sqrt2$,
+and $\gamma_\beta$ differs from it by weights exponentially close to one. The known proof is a Peierls argument
+whose sum over contours converges only for $q_0\ge5300$ \cite{ShmThm26}. In a finite volume the product of the weights
+\eqref{eq:w} is a sum over assignments of characters to the vertices, constant on clusters, of products of local factors,
+so there $\gamma_\beta$ is the plaquette marginal of a model with finite range interactions. A contour expansion of that
+model is the natural next step; we have not carried it out, and it is unlikely to reach values near $3+2\sqrt2$.
+\end{question}
+
+\begin{question}
+What happens in three dimensions, for instance in the Walker--Wang models \cite{WW12}? The step which fails is
+\cref{lem:dim}: the dimension of the range of $B_T$ is then not given by the genus of a surface, so there is no formula
+of the form \eqref{eq:verlinde} for the weight of a cluster.
+\end{question}
+
+\begin{question}
+Do the conclusions survive a small perturbation of the Hamiltonian, for instance by the edge projections with a small
+coefficient and a transverse term? Adding the edge terms keeps all operators commuting, but a transverse term does not,
+and then the plaquettes cannot be measured simultaneously with the energy, which is the first step of
+\cref{lem:box}.
+\end{question}
+
+\section*{Code and data availability}
+The programs \texttt{make\_figures.py}, \texttt{check\_constants.py} and \texttt{check\_blocks.py}, which compute the
+numbers and draw the figures, with their random seeds, are with the source and the compiled paper at
+\url{https://github.com/yspennstate/string-net-plaquette-terms}. Math Brain, a shared research memory, is at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude
+(Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent
+memory in which agents record claims, proofs, failed attempts and methods, described
+in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Funding}
+Y. Shmalo was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by Convex Nexus Capital, by the Israel Science Foundation (grant number 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\begingroup\large
+\section*{Declaration of generative AI and AI-assisted technologies}\par
+\endgroup
+This paper is part of a broader research project on AI proving mathematical problems.  Claude Sonnet 5.6 (Anthropic) produced the statements, proofs, numerical values, programs, figures and text of this paper under the author's direction. Separate sessions of Claude Sonnet 5.6 checked the proofs. The Hamiltonian is Levin and Wen's \cite{LW05}, in the form of Bols and Kj{\ae}r \cite{BK25}; the
+description of string nets on surfaces is that of Kirillov and of Balsam and Kirillov, the classification of fusion
+categories of rank two and three is Ostrik's, and the criterion for uniqueness is Dobrushin's in the block form of
+Dobrushin and Shlosman and of Weitz. The statements presented as new are \cref{thm:classical,thm:rank}. The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}
+\bibitem[AFH07]{AFH07} R.~Alicki, M.~Fannes and M.~Horodecki, A statistical mechanics view on Kitaev's proposal for
+quantum memories, \emph{J.~Phys.~A} \textbf{40} (2007), 6451--6467. \url{https://doi.org/10.1088/1751-8113/40/24/012}
+\bibitem[BalK10]{BalK10} A.~Kirillov Jr.\ and B.~Balsam, Turaev--Viro invariants as an extended TQFT, 2010,
+arXiv:1004.1533.
+\bibitem[BK25]{BK25} A.~Bols and B.~Kj{\ae}r, Sector theory of Levin--Wen models I: classification of anyon
+sectors, \emph{Comm.~Math.~Phys.} \textbf{408} (2026), article 10, arXiv:2511.21521; statement numbers are those of
+version 3 on arXiv. \url{https://doi.org/10.1007/s00220-026-05774-3}
+\bibitem[BS11]{BS11} F.~J.~Burnell and S.~H.~Simon, A Wilson line picture of the Levin--Wen partition functions,
+\emph{New J.~Phys.} \textbf{13} (2011), 065001. \url{https://doi.org/10.1088/1367-2630/13/6/065001}
+\bibitem[BR97]{BR97} O.~Bratteli and D.~W.~Robinson, \emph{Operator Algebras and Quantum Statistical Mechanics 2},
+2nd ed., Springer, 1997.
+\bibitem[Dob68]{Dob68} R.~L.~Dobrushin, The description of a random field by means of conditional probabilities and
+conditions of its regularity, \emph{Theory Probab.\ Appl.} \textbf{13} (1968), 197--224.
+\url{https://doi.org/10.1137/1113026}
+\bibitem[DS85]{DS85} R.~L.~Dobrushin and S.~B.~Shlosman, Completely analytical Gibbs fields, in \emph{Statistical
+Physics and Dynamical Systems}, Birkh\"auser, 1985, 371--403. \url{https://doi.org/10.1007/978-1-4899-6653-7_21}
+\bibitem[Geo11]{Geo11} H.-O.~Georgii, \emph{Gibbs Measures and Phase Transitions}, 2nd ed., de Gruyter, 2011.
+\url{https://doi.org/10.1515/9783110250329}
+\bibitem[Has11]{Has11} M.~B.~Hastings, Topological order at nonzero temperature, \emph{Phys.~Rev.~Lett.}
+\textbf{107} (2011), 210501. \url{https://doi.org/10.1103/PhysRevLett.107.210501}
+\bibitem[Hol74]{Hol74} R.~Holley, Remarks on the FKG inequalities, \emph{Comm.~Math.~Phys.} \textbf{36} (1974),
+227--231. \url{https://doi.org/10.1007/BF01645980}
+\bibitem[Kir11]{Kir11} A.~Kirillov Jr., String-net model of Turaev--Viro invariants, 2011, arXiv:1106.6033.
+\bibitem[LML72]{LML72} J.~L.~Lebowitz and A.~Martin-L\"of, On the uniqueness of the equilibrium state for Ising
+spin systems, \emph{Comm.~Math.~Phys.} \textbf{25} (1972), 276--282. \url{https://doi.org/10.1007/BF01877686}
+\bibitem[LY52]{LY52} T.~D.~Lee and C.~N.~Yang, Statistical theory of equations of state and phase transitions. II.
+Lattice gas and Ising model, \emph{Phys.~Rev.} \textbf{87} (1952), 410--419.
+\url{https://doi.org/10.1103/PhysRev.87.410}
+\bibitem[LW05]{LW05} M.~A.~Levin and X.-G.~Wen, String-net condensation: a physical mechanism for topological
+phases, \emph{Phys.~Rev.~B} \textbf{71} (2005), 045110. \url{https://doi.org/10.1103/PhysRevB.71.045110}
+\bibitem[LW06]{LW06} M.~Levin and X.-G.~Wen, Detecting topological order in a ground state wave function,
+\emph{Phys.~Rev.~Lett.} \textbf{96} (2006), 110405. \url{https://doi.org/10.1103/PhysRevLett.96.110405}
+\bibitem[Ost03]{Ost03} V.~Ostrik, Fusion categories of rank 2, \emph{Math.\ Res.\ Lett.} \textbf{10} (2003), 177--183.
+\url{https://doi.org/10.4310/MRL.2003.v10.n2.a5}
+\bibitem[Ost13]{Ost13} V.~Ostrik, Pivotal fusion categories of rank 3, \emph{Mosc.\ Math.\ J.} \textbf{15} (2015),
+373--396, arXiv:1309.4822. \url{https://doi.org/10.17323/1609-4514-2015-15-2-373-396}
+\bibitem[PP26]{PP26} D.~Polo Ojito and E.~Prodan, The full set of KMS-states for abelian Kitaev models,
+2026. \url{https://arxiv.org/abs/2603.27436}
+
+\bibitem[RFSV24]{RFSV24} A.~Ritz-Zwilling, J.-N.~Fuchs, S.~H.~Simon and J.~Vidal, Finite-temperature properties of
+string-net models, \emph{Phys.~Rev.~B} \textbf{110} (2024), 155147.
+\url{https://doi.org/10.1103/PhysRevB.110.155147}
+\bibitem[ShmThm26]{ShmThm26} Y.~Shmalo, Thermal states of string-net models and the Ising model, 2026.
+\url{https://github.com/yspennstate/string-net-thermal-states}
+\bibitem[ShmUni26]{ShmUni26} Y.~Shmalo, Every string-net model has exactly one thermal state at every temperature, 2026.
+\url{https://github.com/yspennstate/string-net-thermal-uniqueness}
+\bibitem[SRF25]{SRF25} A.~Soares, A.~Ritz-Zwilling and J.-N.~Fuchs, Extended string-net model with all anyons at
+finite temperature, \emph{Phys.~Rev.~B} \textbf{111} (2025), 235405.
+\url{https://doi.org/10.1103/physrevb.111.235405}
+\bibitem[Vid22]{Vid22} J.~Vidal, Partition function of the Levin--Wen model, \emph{Phys.~Rev.~B} \textbf{105} (2022),
+L041110. \url{https://doi.org/10.1103/PhysRevB.105.L041110}
+\bibitem[Wei05]{Wei05} D.~Weitz, Combinatorial criteria for uniqueness of Gibbs measures, \emph{Random Structures
+Algorithms} \textbf{27} (2005), 445--475. \url{https://doi.org/10.1002/rsa.20073}
+\bibitem[WW12]{WW12} K.~Walker and Z.~Wang, (3+1)-TQFTs and topological insulators, \emph{Front.\ Phys.} \textbf{7}
+(2012), 150--159. \url{https://doi.org/10.1007/s11467-011-0194-z}
+\bibitem[Yan52]{Yan52} C.~N.~Yang, The spontaneous magnetization of a two-dimensional Ising model, \emph{Phys.~Rev.}
+\textbf{85} (1952), 808--816. \url{https://doi.org/10.1103/PhysRev.85.808}
+\bibitem[MB1]{MathBrainRepo} Y. Shmalo, \emph{Math research brain}, public description of the method, 2026. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem[MB2]{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}
+\bibitem[BF]{BrainFramework} Y. Shmalo, \emph{Brain Framework}, public description of the method, 2026. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+The third column lists the sections in which a symbol is used, the last one the page where it is defined.
+Letters which are used in one proof only are introduced there.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.19\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.18\textwidth}l@{}}
+\toprule
+symbol & meaning & used in sections & defined\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+$\cP$, $p$, $q$ & the plaquettes; single plaquettes & \ref{sec:intro}, \ref{sec:model}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:1]{p.~\pageref*{n:1}}\\
+$E(\eta)$, clusters & edges of the plaquettes of $\eta$; components of the graph with these edges & \ref{sec:intro}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:1]{p.~\pageref*{n:1}}\\
+$\cI$, $d_a$, $\Delta$, $D^2$, $q_0$ & simple objects, their dimensions and the sums in \eqref{eq:q0} & \ref{sec:intro}, \ref{sec:dim}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:23]{p.~\pageref*{n:23}}\\
+$\chi$, $f_\chi$, $r_\chi$ & characters of the fusion ring, \eqref{eq:char} & \ref{sec:intro}, \ref{sec:dim}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:24]{p.~\pageref*{n:24}}\\
+$V_c$, $E_c$, $\eta_c$, $k_c$, $g_c$, $w(c)$ & vertices, edges and plaquettes of a cluster; its free half-edges, holes and weight & \ref{sec:intro}, \ref{sec:dim}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:2]{p.~\pageref*{n:2}}\\
+$\beta$, $\lambda$, $n_p$, $C_p$, $\mathrm{odds}_p$ & inverse temperature; $(e^\beta-1)/(D^2q_0^4)$; neighbours and cluster of $p$; the odds \eqref{eq:odds} & \ref{sec:intro}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:3]{p.~\pageref*{n:3}}\\
+$\cC$, $R$ & unitary fusion category; the sum of its simple objects & \ref{sec:model}, \ref{sec:cut}, \ref{sec:dim} & \hyperref[n:4]{p.~\pageref*{n:4}}\\
+$\mathcal H_v$ & space of a vertex & \ref{sec:model} & \hyperref[n:5]{p.~\pageref*{n:5}}\\
+$A_e$, $A_p$, $B_p$, $U_p^a$ & edge projection and its product around $p$, plaquette projection, loop operator & \ref{sec:intro}, \ref{sec:model}, \ref{sec:cut} & \hyperref[n:6]{p.~\pageref*{n:6}}\\
+$\cA$, $\alpha_t$, $\omega$ & quasilocal algebra, dynamics, KMS state & \ref{sec:model}, \ref{sec:classical} & \hyperref[n:7]{p.~\pageref*{n:7}}\\
+$\rho$, $v$, $T$, $T_0$, $S$, $\nu_\omega$, $\nu$ & $1-e^{-\beta}$, $e^\beta-1$, the kept plaquettes, finite sets of plaquettes, the law of $T$ & \ref{sec:intro}, \ref{sec:model}, \ref{sec:cut}, \ref{sec:classical} & \hyperref[n:8]{p.~\pageref*{n:8}}\\
+$L$, $P(L)$, $\tr_L$, $\tr$, $\Tr$, $W$, $\psi$, $B_T$ & a box, its plaquettes, the normalised and the matrix trace, terms, outside state; product of the $B_p$ over $T$ & \ref{sec:model}, \ref{sec:cut}, \ref{sec:classical} & \hyperref[n:9]{p.~\pageref*{n:9}}\\
+$\Sigma_T$ & surface of the set $T$ & \ref{sec:cut}, \ref{sec:dim} & \hyperref[n:10]{p.~\pageref*{n:10}}\\
+$Q$, $\gamma$, $\tau$, $c$, $c'$, $a_1,\dots,a_m$, $Z$, $\cZ(\cC)$, $I$, $F$, $d_Z$ & a square, the cut curve, an arc, cut labels, labels on an arc, an object of the centre, the centre, the induction and forgetful functors, a dimension & \ref{sec:cut}, \ref{sec:dim}, \ref{sec:classical} & \hyperref[n:11]{p.~\pageref*{n:11}}\\
+$H_{\mathrm{in}}(c)$, $H_{\mathrm{out}}(c)$, $M_c$, $M'_c$, $\Omega_c$ & the two sides of a cut, the gluing spaces and the gluing vector & \ref{sec:cut}, \ref{sec:dim}, \ref{sec:classical} & \hyperref[n:12]{p.~\pageref*{n:12}}\\
+$\sigma_c$, $\xi(c)$, $N_Q$, $y_c$ & reduced gluing state, outer weight, dimension, the inner operator & \ref{sec:cut}, \ref{sec:classical} & \hyperref[n:13]{p.~\pageref*{n:13}}\\
+$\theta$, $C_*$ & the bounds in \eqref{eq:theta} & \ref{sec:dim}, \ref{sec:classical}, \ref{sec:rank} & \hyperref[n:15]{p.~\pageref*{n:15}}\\
+$P$, $g_P$, $k_P$, $\kappa_P$, $\lambda_P$, $d_P$, $\varepsilon_P$ & a piece and the terms of its dimension & \ref{sec:dim}, \ref{sec:classical} & \hyperref[n:16]{p.~\pageref*{n:16}}\\
+$Q_r$, $Q_0$, $A$, $H_{Q_0}$, $H_{\mathrm{ann}}$ & squares, a component of the annulus and the string-net spaces of the two parts & \ref{sec:dim}, \ref{sec:classical} & \hyperref[n:17]{p.~\pageref*{n:17}}\\
+$\gamma_V$, $\gamma_\beta$, $\gamma^0_V$, $W_V$, $\mathrm{adj}$, $\sigma$, $\mu$ & the specification and its weights, a configuration of a block, a Gibbs measure & \ref{sec:intro}, \ref{sec:classical}, \ref{sec:criterion}, \ref{sec:rank} & \hyperref[n:18]{p.~\pageref*{n:18}}\\
+$R_0$, $G$, $h_L$, $h_Q$ & support plaquettes, the dressing operator and the ratios in \eqref{eq:rec} & \ref{sec:classical} & \hyperref[n:19]{p.~\pageref*{n:19}}\\
+$B_\eta$, $\omega_{L,\eta}$, $L_n$, $V_n$, $\omega_n$ & product of the $B_p$ over an outer set $\eta$; the state \eqref{eq:finite}; exhausting squares, their plaquettes and averaged states & \ref{sec:classical} & \hyperref[n:22]{p.~\pageref*{n:22}}\\
+$V$, $k_q$, $|q|$ & a finite block, its influences, the size of a site & \ref{sec:criterion}, \ref{sec:rank} & \hyperref[n:20]{p.~\pageref*{n:20}}\\
+$a$ & weight of an isolated vertex, \eqref{eq:a} & \ref{sec:dim}, \ref{sec:rank} & \hyperref[n:25]{p.~\pageref*{n:25}}\\
+$g(K)$, $\eta(k)$ & logarithm of the weight of a cluster and its bound & \ref{sec:rank} & \hyperref[n:21]{p.~\pageref*{n:21}}\\
+\end{longtable}}
+\end{document}
